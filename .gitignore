@@ -23,3 +23,7 @@ android/_wip/local.properties
 .vscode/
 .idea/
 compile_commands.json
+
+# --- Android ---
+**/.kotlin/
+**/local.properties

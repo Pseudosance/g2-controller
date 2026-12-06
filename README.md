@@ -4,6 +4,13 @@ Goal: let Mitchell drive the Even Realities G2 glasses' on-screen content with
 Flipper Zero buttons instead of the Even **R1 ring**. The gestures to reproduce
 are the ones the R1 emits: scroll up, scroll down, tap, double tap, and hold.
 
+**Status (2026-12-06):**
+
+| Part | State |
+|---|---|
+| Flipper R1 ring emulator (`flipper/apps/g2_ring`) | **Working**, tested on real G2 glasses |
+| Android app (`android/g2ring`) | **Built but NOT tested** on a phone or the glasses |
+
 Two things exist and two do not. Read "The hard blocker" first — it decides which
 architecture below is reachable from a stock Flipper.
 
@@ -129,6 +136,24 @@ the menu), settings, Flipper SDK gotchas and what's still open.
 
 ---
 
+## The Android app — UNTESTED (android/g2ring)
+
+> **Not tested yet.** It builds and its protocol unit tests pass, but it has never
+> been run on a phone or against the glasses. Expect bugs.
+
+Two parts in one app (details in [android/g2ring/README.md](android/g2ring/README.md)):
+
+1. **Fix the ring.** Re-introduces a ring (e.g. the Flipper) to the glasses from the
+   phone, alongside the Even app, so a forgotten ring can be fixed without a PC. Also a
+   "Fix ring" Quick Settings tile. The message it sends is byte-for-byte the one the
+   glasses accepted from the PC script and from nRF Connect by hand.
+2. **Phone as ring (experimental).** The phone hosts the R1 GATT service itself, with
+   on-screen buttons and volume keys. It may never work: Android advertises from a
+   changing private address, and it can't choose the attribute handles the glasses
+   expect.
+
+---
+
 ## Build and test
 
 ### Flipper app (.fap)
@@ -174,7 +199,7 @@ v26.12.1). All three pass with no BLE and no hardware.
   reverse-engineered.
 
 **Experimental**
-- The R1-ring impersonation plan above — no code exists.
+- `android/g2ring/` — Android app (fix the ring, phone as ring). **Untested.**
 
 **Dead / do not reuse**
 - `android/_wip/` — SUPERSEDED first-generation Android relay. Its protocol layer
